@@ -1,0 +1,101 @@
+:root {
+  --brown: #990000;
+  --gold: #d5af36;
+  --light: #f4f6f5;
+}
+
+body {
+  background-color: var(--brown);
+  color: var(--light);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navigation */
+.navbar {
+  background-color: var(--gold) !important;
+}
+
+.navbar-nav .nav-link {
+  font-size: 1.1rem;
+  padding: 0.7rem 1rem;
+  color: var(--brown) !important;
+  font-weight: 500;
+}
+
+.navbar-brand img {
+  width: 100px;
+}
+
+/* Main content */
+main {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+h1 {
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: var(--gold);
+  margin-top: 40px;
+  font-size: 1.5rem;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Focus cards */
+.focus-area {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 20px;
+  color: var(--light);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.focus-area:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.focus-area i {
+  color: var(--gold);
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 20px 0;
+  background-color: var(--brown);
+  color: var(--gold);
+  position: relative;
+}
+
+.footer-separator {
+  height: 4px;
+  width: 100%;
+  background-color: var(--gold);
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.footer-content {
+  margin-top: 12px;
+}
+
+.footer-content p {
+  margin: 0;
+  font-size: 14px;
+}

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>iShamiri</title>
+    <meta
+      name="description"
+      content="iShamiri — Technology, knowledge and skills sharing platform for innovators and entrepreneurs."
+    />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/iShamiri.png" />
+
+    <style>
+      :root {
+        --brown: #990000;
+        --gold: #d5af36;
+        --teal: #a80000;
+        --light: #f4f6f5;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+      }
+
+      body {
+        margin: 0;
+        background: var(--brown);
+        color: var(--light);
+      }
+
+      .wrap {
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        max-width: 850px;
+        margin: 0 auto;
+      }
+
+      /* Navigation */
+      .navbar {
+        background-color: var(--gold) !important;
+      }
+
+      .navbar-nav .nav-link {
+        font-size: 1.1rem;
+        padding: 0.7rem 1rem;
+        color: var(--brown) !important;
+        font-weight: 500;
+      }
+
+      .navbar-brand img {
+        width: 100px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 24px;
+        text-align: center;
+      }
+
+      p.lead {
+        margin: 16px 0 22px;
+        line-height: 1.55;
+        color: #e8ebe9;
+      }
+
+      .btn-primary {
+        background: var(--gold);
+        color: var(--brown);
+        border: none;
+      }
+
+      .btn-primary:hover {
+        background: #c19b2f;
+      }
+
+      .social {
+        margin-top: 28px;
+      }
+
+      .social h2 {
+        font-size: 18px;
+        margin-bottom: 12px;
+        color: var(--gold);
+      }
+
+      footer {
+        margin-top: 20px;
+        font-size: 13px;
+        color: #adb7b3;
+      }
+
+      /* Footer Section */
+      .footer {
+        text-align: center;
+        padding: 20px 0;
+        background-color: var(--brown);
+        color: var(--gold);
+        position: relative;
+      }
+
+      .footer-separator {
+        height: 4px;
+        width: 100%;
+        background-color: var(--gold);
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+
+      .footer-content {
+        margin-top: 12px;
+      }
+
+      .footer-content p {
+        margin: 0;
+        font-size: 14px;
+      }
+
+      /* Section Card Styles */
+      .section-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        padding: 30px;
+        margin: 40px auto;
+        max-width: 1000px;
+      }
+
+      .section-card h2 {
+        color: var(--gold);
+        text-align: center;
+        margin-bottom: 30px;
+        font-weight: 600;
+      }
+
+      .feature-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+        padding: 25px;
+        height: 100%;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .feature-icon {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        display: block;
+      }
+
+      .feature-title {
+        color: var(--gold);
+        font-weight: 600;
+        margin-bottom: 15px;
+      }
+
+      .feature-text {
+        color: var(--light);
+        line-height: 1.6;
+      }
+      /* Footer Social Links Column Styles */
+      .social-links-column {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .social-link {
+        color: var(--light);
+        text-decoration: none;
+        padding: 8px 12px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+      }
+
+      .social-link:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--gold);
+        transform: translateX(5px);
+      }
+
+      .contact-info p {
+        color: var(--light);
+        margin-bottom: 10px;
+      }
+
+      .text-gold {
+        color: var(--gold) !important;
+        text-decoration: none;
+      }
+
+      .text-gold:hover {
+        text-decoration: underline;
+      }
+
+      .border-gold {
+        border-color: var(--gold) !important;
+      }
+
+      .partnership-text {
+        background: rgba(213, 175, 54, 0.1);
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 3px solid var(--gold);
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .social-links-column {
+          gap: 8px;
+        }
+
+        .social-link {
+          padding: 6px 10px;
+          font-size: 0.9rem;
+        }
+      }
+
+      @media (max-width: 520px) {
+        h1 {
+          font-size: 20px;
+        }
+
+        .section-card {
+          padding: 20px;
+          margin: 20px auto;
+        }
+
+        .wrap {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-warning">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+          <img src="assets/iShamiri.png" alt="iShamiri" width="100" />
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">iShamiri</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="AdvancedSkills.html">Advanced Skills</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Entrepreneurship.html"
+                >Entrepreneurship</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Mentorship.html">Mentorship</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact Us</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="wrap">
+      <h1 class="text-warning">Technology | Skills | Entrepreneurship</h1>
+      <p class="text-light">
+        iShamiri Advanced Skills is a unique technology, knowledge and skills
+        sharing platform for innovators and entrepreneurs. At iShamiri, it is
+        time to thrive. Given enabling environment, you are poised to thrive at
+        different levels. Join us today to advance your skills and rediscover
+        possibilities. #iShamiri
+      </p>
+
+      <div class="container text-center my-2">
+        <h3 class="mb-1 text-warning">What We Do</h3>
+        <p class="text-light">
+          Our mission is to empower individuals, organizations and communities
+          by leveraging technologies, sharing knowledge, practical skills and
+          supporting entrepreneurial and talent discovery journey.
+        </p>
+      </div>
+    </main>
+
+    <!-- Section Card: Advanced Skills, Mentorship, Community Outreach -->
+    <section class="section-card">
+      <h2>Our Core Focus Areas</h2>
+      <div class="row g-4">
+        <!-- Advanced Skills -->
+        <div class="col-md-4">
+          <div class="feature-card">
+            <i class="bi bi-lightbulb-fill text-warning feature-icon"></i>
+            <h3 class="feature-title">Advanced Skills</h3>
+            <p class="feature-text">
+              We equip individuals with practical, cutting-edge skills to thrive
+              in today's rapidly evolving world. Our programs focus on
+              technology, innovation, and real-world applications.
+            </p>
+          </div>
+        </div>
+
+        <!-- Mentorship -->
+        <div class="col-md-4">
+          <div class="feature-card">
+            <i class="bi bi-people-fill text-warning feature-icon"></i>
+            <h3 class="feature-title">Mentorship</h3>
+            <p class="feature-text">
+              We provide personalized guidance and mentorship from industry
+              experts to help unlock your full potential for personal and
+              professional growth.
+            </p>
+          </div>
+        </div>
+
+        <!-- Community Outreach -->
+        <div class="col-md-4">
+          <div class="feature-card">
+            <i class="bi bi-globe-americas text-warning feature-icon"></i>
+            <h3 class="feature-title">Community Outreach</h3>
+            <p class="feature-text">
+              We engage with communities to create positive change and
+              meaningful impact through collaborative projects, workshops, and
+              knowledge sharing initiatives.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-separator"></div>
+
+      <!-- Footer Content in Columns -->
+      <div class="container">
+        <div class="row">
+          <!-- Social Links Column -->
+          <div class="col-md-6 mb-4">
+            <h4 class="text-warning mb-3">Connect With Us</h4>
+            <div class="social-links-column">
+              <a
+                href="https://www.linkedin.com/company/ishamiri"
+                class="social-link"
+              >
+                <i class="bi bi-linkedin me-2"></i> LinkedIn
+              </a>
+              <a
+                href="https://www.youtube.com/@iShamiriSkills"
+                class="social-link"
+              >
+                <i class="bi bi-youtube me-2"></i> YouTube
+              </a>
+              <a
+                href="https://www.facebook.com/profile/Ishamiri"
+                class="social-link"
+              >
+                <i class="bi bi-facebook me-2"></i> Facebook
+              </a>
+              <a href="https://x.com/iShamiriSkills" class="social-link">
+                <i class="bi bi-twitter-x me-2"></i> Twitter/X
+              </a>
+              <a
+                href="https://whatsapp.com/channel/0029VbB4olPLI8YhG037Yp33"
+                class="social-link"
+              >
+                <i class="bi bi-whatsapp me-2"></i> WhatsApp
+              </a>
+              <a href="https://www.tiktok.com/@ishamiri" class="social-link">
+                <i class="bi bi-tiktok me-2"></i> TikTok
+              </a>
+              <a
+                href="https://www.instagram.com/ishamiriskills"
+                class="social-link"
+              >
+                <i class="bi bi-instagram me-2"></i> Instagram
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact & Info Column -->
+          <div class="col-md-6 mb-4">
+            <h4 class="text-warning mb-3">Get In Touch</h4>
+            <div class="contact-info">
+              <p class="mb-2">
+                <i class="bi bi-envelope me-2"></i>
+                <a href="mailto:skills@ishamiri.com" class="text-gold"
+                  >skills@ishamiri.com</a
+                >
+              </p>
+              <p class="mb-2">
+                <i class="bi bi-telephone me-2"></i>
+                <a href="tel:+254700000000" class="text-gold"
+                  >+254 700 000 000</a
+                >
+              </p>
+              <p class="mb-3">
+                <i class="bi bi-geo-alt me-2"></i>
+                Nairobi, Kenya
+              </p>
+              <div class="partnership-text">
+                <p class="mb-0 small">
+                  Thank you for your partnership and support. Together we're
+                  building a community of innovators and entrepreneurs.
+                </p>
+                <p class="mb-0 mt-2">
+                  <strong>#iShamiri</strong>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright Section -->
+      <div class="footer-content mt-4 pt-3 border-top border-gold">
+        <p class="mb-0">
+          Copyright © <span id="year">2025</span> iShamiri Advanced Skills. All
+          rights reserved!
+        </p>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Auto-update year -->
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
